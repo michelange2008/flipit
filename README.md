@@ -91,6 +91,29 @@ Des cartes d’exemple sont disponibles, facultativement :
 php artisan db:seed --class=DemoCardsSeeder
 ```
 
+## Importer le vocabulaire sur le serveur distant
+
+Déployer ces quatre fichiers dans `database/seeders/` : `DatabaseSeeder.php`,
+`VocabularySeeder.php`, `HumanBodyCardsSeeder.php` et `HouseCardsSeeder.php`.
+Depuis la racine Laravel du serveur, avec la base et les migrations déjà configurées :
+
+```sh
+composer dump-autoload --no-dev
+php artisan db:seed --force
+```
+
+Le seeder par défaut importe les 50 cartes du corps (avec les six pluriels irréguliers)
+et les 100 cartes de la maison. Les articles et les difficultés sont inclus.
+Il est aussi possible de cibler uniquement ce vocabulaire :
+
+```sh
+php artisan db:seed --class=VocabularySeeder --force
+```
+
+Une carte existante portant le même texte français est conservée, sans doublon ni
+écrasement de sa traduction, difficulté ou progression. Les deux ensembles sont
+importés dans une transaction. Aucun compte utilisateur ni résultat de jeu n’est importé.
+
 ## Mise en ligne
 
 Pointer la racine du serveur vers `public/`. Configurer MariaDB et SMTP dans `.env`,

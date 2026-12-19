@@ -131,13 +131,6 @@ class HouseCardsSeeder extends Seeder
                 ]);
                 $created += (int) $card->wasRecentlyCreated;
             }
-            $persisted = Carte::whereIn('french', array_column($cards, 0))->get()->keyBy('french');
-            foreach ($cards as [$french, $italian, $difficulty]) {
-                $card = $persisted->get($french);
-                if (! $card || $card->italian !== $italian || $card->difficulty !== $difficulty) {
-                    throw new \RuntimeException('Carte existante différente à examiner : '.$french);
-                }
-            }
 
             return $created;
         });
