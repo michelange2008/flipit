@@ -1,0 +1,12 @@
+@if($cards->count())
+<div class="table-wrap"><table class="cards-table"><thead><tr><th scope="col">Français</th><th scope="col">Italien</th><th scope="col" class="error-rate-column" title="Pourcentage de réponses incorrectes, y compris « Je ne sais pas »">Erreurs</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>
+@foreach($cards as $card)
+@php($progress = $progressByCard->get($card->id))
+@php($errorRate = $progress?->errorRate())
+<tr class="difficulty-{{ $card->difficulty }}"><td title="{{ $card->difficultyLabel() }}"><span class="sr-only">Difficulté : {{ $card->difficultyLabel() }}. </span><span class="word">{{ $card->french }}</span></td><td class="italian-word" lang="it">{{ $card->italian }}</td><td class="error-rate-column">@if($errorRate !== null)<span class="error-rate" title="{{ $progress->error_count }} erreur(s) sur {{ $progress->answer_count }} réponse(s)">{{ $errorRate }} %</span>@else<span class="muted" title="{{ auth()->check() ? 'Aucune réponse comptabilisée' : 'Connectez-vous pour voir votre indice' }}" aria-label="{{ auth()->check() ? 'Aucune réponse comptabilisée' : 'Connectez-vous pour voir votre indice' }}">—</span>@endif</td><td class="row-actions">@auth<a class="icon-button edit" href="{{ route('cards.edit', $card) }}" aria-label="Modifier : {{ $card->french }}" title="Modifier"><x-icon name="edit"/></a><button type="button" class="icon-button delete" data-delete-url="{{ route('cards.destroy', $card) }}" data-delete-name="{{ $card->french }}" aria-label="Supprimer : {{ $card->french }}" title="Supprimer"><x-icon name="delete"/></button>@else<span class="guest-dash">—</span>@endauth</td></tr>
+@endforeach
+</tbody></table></div>
+<div class="list-footer"><span>{{ $cards->total() }} {{ $cards->total() > 1 ? 'cartes' : 'carte' }}{{ mb_strlen($query) >= 3 ? ' trouvée'.($cards->total() > 1 ? 's' : '') : ' à découvrir' }}</span>{{ $cards->links() }}</div>
+@else
+<div class="empty-state"><x-icon name="cards"/><h3>{{ $total ? 'Aucune carte trouvée' : 'Les premiers mots d’une nouvelle habitude.' }}</h3><p class="muted">{{ $total ? 'Essayez un autre mot en français ou en italien.' : 'Ajoutez un mot, une expression, une petite découverte.' }}</p>@unless($total)<a class="button primary" href="{{ route('cards.create') }}"><x-icon name="plus"/>Créer ma première carte</a>@endunless</div>
+@endif

@@ -1,0 +1,1 @@
+<!doctype html><html lang="fr"><body style="font-family:Arial,sans-serif;color:#272237"><h1>Flipit</h1><p>Votre code de connexion :</p><p style="font-size:32px;letter-spacing:8px">{{ $code }}</p><p>Ce code est valable 10 minutes et ne peut être utilisé qu’une fois.</p><p>Si vous n’avez pas demandé cette connexion, ignorez cet email.</p></body></html>
