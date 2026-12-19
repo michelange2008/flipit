@@ -75,6 +75,7 @@ class GameController extends Controller
             $card = Carte::findOrFail($game->deck[0]);
             $progress = CardProgress::firstOrCreate(['user_id' => $request->user()->id, 'carte_id' => $card->id]);
             $progress->incrementEach(['answer_count' => 1, 'error_count' => $result !== 'correct' ? 1 : 0], [
+                'learned_at' => $result === 'correct' ? $progress->learned_at : null,
                 'needs_review' => $result !== 'correct', 'last_result' => $result, 'last_used_at' => now(),
             ]);
             $card->update(['unknown' => $result === 'unknown', 'last_used_at' => now()]);

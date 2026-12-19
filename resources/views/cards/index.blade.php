@@ -1,7 +1,7 @@
 @extends('layout')
 @section('content')
 <section aria-labelledby="collection-title">
-<div class="section-heading"><div><h2 id="collection-title">Mes cartes <span class="count">{{ $total }}</span></h2><p class="muted">Votre vocabulaire, prêt à être révisé.</p></div></div>
+<div class="section-heading"><div><h2 id="collection-title">Mes cartes <span class="count">{{ $total }}</span></h2><p class="muted">Votre vocabulaire, prêt à être révisé.</p></div>@auth<form action="{{ route('learning.start') }}" method="post">@csrf<button class="button primary">Apprendre</button></form>@endauth</div>
 <form id="search-form" action="{{ route('home') }}" method="get" class="search-bar" role="search">
 <label class="search-field"><x-icon name="search"/><span class="sr-only">Rechercher en français ou en italien</span><input id="search" name="q" type="search" maxlength="100" value="{{ $query }}" placeholder="Un mot en français ou en italien…" autocomplete="off" aria-describedby="search-help"></label>
 <input type="hidden" name="sort" value="{{ $sort }}" id="sort-value">

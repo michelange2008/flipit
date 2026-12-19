@@ -98,6 +98,8 @@ Déployer ces quatre fichiers dans `database/seeders/` : `DatabaseSeeder.php`,
 Depuis la racine Laravel du serveur, avec la base et les migrations déjà configurées :
 
 ```sh
+composer install --no-dev --optimize-autoloader --no-scripts
+rm -f bootstrap/cache/packages.php bootstrap/cache/services.php bootstrap/cache/config.php
 composer dump-autoload --no-dev
 php artisan db:seed --force
 ```

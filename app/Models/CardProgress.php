@@ -8,11 +8,11 @@ class CardProgress extends Model
 {
     protected $table = 'card_progress';
 
-    protected $fillable = ['user_id', 'carte_id', 'needs_review', 'last_result', 'last_used_at', 'answer_count', 'error_count'];
+    protected $fillable = ['user_id', 'carte_id', 'needs_review', 'last_result', 'last_used_at', 'answer_count', 'error_count', 'learned_at'];
 
     protected function casts(): array
     {
-        return ['needs_review' => 'boolean', 'last_used_at' => 'datetime', 'answer_count' => 'integer', 'error_count' => 'integer'];
+        return ['learned_at' => 'datetime', 'needs_review' => 'boolean', 'last_used_at' => 'datetime', 'answer_count' => 'integer', 'error_count' => 'integer'];
     }
 
     public function errorRate(): ?int

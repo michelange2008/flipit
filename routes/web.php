@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarteController;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\LearningController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [CarteController::class, 'index'])->name('home');
@@ -19,6 +20,9 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/cartes/{carte}/modifier', [CarteController::class, 'edit'])->name('cards.edit');
     Route::put('/cartes/{carte}', [CarteController::class, 'update'])->name('cards.update');
     Route::delete('/cartes/{carte}', [CarteController::class, 'destroy'])->name('cards.destroy');
+    Route::post('/apprendre', [LearningController::class, 'start'])->name('learning.start');
+    Route::get('/apprendre/{learning}', [LearningController::class, 'show'])->name('learning.show');
+    Route::post('/apprendre/{learning}', [LearningController::class, 'act'])->name('learning.act');
     Route::post('/jouer', [GameController::class, 'start'])->name('game.start');
     Route::get('/jouer/{game}', [GameController::class, 'show'])->name('game.show');
     Route::post('/jouer/{game}/retourner', [GameController::class, 'reveal'])->name('game.reveal');

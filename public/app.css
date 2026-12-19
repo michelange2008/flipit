@@ -25,3 +25,6 @@ section[aria-labelledby="collection-title"]{padding-top:20px}
 .search-bar .error-sort-button{flex:0 0 44px;width:44px;padding:0;border:1px solid var(--line);background:white;color:var(--purple);font-size:1.35rem;border-radius:10px}
 .search-bar .error-sort-button[aria-pressed="true"]{background:var(--purple);color:white;border-color:var(--purple)}
 @media(max-width:480px){.search-bar{gap:6px}.search-bar .add-card-icon{flex-basis:44px;width:44px}.search-bar .sort-button{min-width:60px;padding-inline:8px}}
+
+/* Apprentissage italien vers français */
+#learning [hidden]{display:none!important}.learning-controls{justify-content:flex-end;flex-wrap:wrap}.learning-controls #learning-later{margin-right:auto}.learning-controls #learning-answer{background:var(--purple);border-color:var(--purple);color:white}#learning button:disabled{cursor:default}#learning .card-face:disabled{opacity:1}#learning .empty-state h1{font-size:2rem}
